@@ -3,8 +3,7 @@ import { content } from '../content';
 import Button from '../components/Button';
 import Contours from '../components/Contours';
 import LivePlatform from '../components/LivePlatform';
-import { FileIcon, PinIcon } from '../components/Icons';
-import { withBase } from '../lib/device';
+import { PinIcon } from '../components/Icons';
 import RichText from '../components/RichText';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -54,9 +53,7 @@ export default function Hero() {
           </motion.p>
           <motion.nav {...rise(0.45)} aria-label="Primary actions" className="flex flex-wrap gap-3">
             <Button href="#case-studies" variant="solid">See my work</Button>
-            <Button href={withBase(content.resumeFile)} download icon={<FileIcon className="h-4 w-4 text-fog" />}>
-              Download resume
-            </Button>
+            <Button href="#contact">Get in touch</Button>
           </motion.nav>
         </div>
 

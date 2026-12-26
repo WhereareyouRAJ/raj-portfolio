@@ -17,13 +17,13 @@ export const content = {
   contact: {
     linkedin: 'https://www.linkedin.com/in/raj-devops',
     github: 'https://github.com/WhereareyouRAJ',
-    // TODO(owner): add an email address if you want an "Email me" button.
-    // Leave it as '' to hide the button everywhere.
-    email: '',
+    // Shown as the "Email me" button. '' hides it.
+    email: 'rajx4684@gmail.com',
+    // Web3Forms access key (free, from web3forms.com, sent to the inbox you want messages in).
+    // Safe to keep in frontend code: it can only deliver mail to that inbox. '' hides the form.
+    formKey: 'b51e5848-9aad-43a2-ac00-29da78bb09cb',
   },
 
-  /** Copy your resume to public/resume.pdf — this path is relative to the site base. */
-  resumeFile: 'resume.pdf',
 
   /** Short line under the name in the hero. */
   lead:
