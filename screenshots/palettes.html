@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Palette options from references</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#050505;color:#fafafa;font-family:"Geist","Segoe UI",system-ui,sans-serif;padding:26px}
+  h1{font-size:19px;margin:0 0 6px;font-weight:600}
+  p.sub{margin:0 0 20px;color:#a1a1aa;font-size:14px}
+  .opt{border-radius:16px;padding:30px 34px;margin-bottom:22px;position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.08);display:grid;grid-template-columns:1.05fr 1fr;gap:34px;align-items:center}
+  .src{font-family:"Geist Mono",Consolas,monospace;font-size:12.5px;color:var(--muted);margin-bottom:16px;letter-spacing:.02em}
+  .src b{color:var(--text);font-family:"Geist","Segoe UI",sans-serif;font-size:16px;letter-spacing:0;margin-right:10px}
+  .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  .pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border-radius:999px;background:var(--surface);border:1px solid var(--border);font-size:14.5px;color:var(--text)}
+  .pill i{font-style:normal;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--badge);color:var(--badgeText)}
+  .loc{color:var(--muted);font-size:15.5px;display:inline-flex;gap:6px;align-items:center}
+  .name{font-size:46px;font-weight:700;letter-spacing:-.035em;margin:18px 0 8px;line-height:1.05}
+  .lead{color:var(--muted);font-size:17px;margin:0 0 22px;line-height:1.5}
+  .lead b{color:var(--text);font-weight:600}
+  .btn{padding:12px 22px;border-radius:var(--r);background:var(--cta);color:var(--ctaText);font-weight:600;font-size:15.5px}
+  .btn2{padding:12px 22px;border-radius:var(--r);background:var(--surface);border:1px solid var(--border);color:var(--text);font-size:15.5px;font-weight:500}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:24px}
+  .stat{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 16px}
+  .stat .n{font-size:26px;font-weight:700;letter-spacing:-.02em;color:var(--text)}
+  .stat .l{font-size:14px;color:var(--muted);margin-top:2px}
+  .visual{height:300px;border-radius:16px;position:relative;overflow:hidden;border:1px solid var(--border)}
+  .win{position:absolute;left:22px;right:22px;bottom:22px;top:46px;background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:16px 18px;font-family:"Geist Mono",Consolas,monospace;font-size:13.5px;line-height:1.85;color:var(--muted)}
+  .win .h{color:var(--text)} .win .ok{color:var(--okc)}
+  .dots{position:absolute;top:14px;left:22px;display:flex;gap:6px}.dots span{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.18)}
+  .hl{background:var(--hl);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sw{display:flex;gap:6px;margin-top:20px}
+  .sw span{font-family:"Geist Mono",Consolas,monospace;font-size:11.5px;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:4px}
+  .sw span::before{content:"";width:46px;height:26px;border-radius:6px;background:var(--c);border:1px solid rgba(255,255,255,.12)}
+</style></head><body>
+<h1>Colour options taken from your 3 reference sites</h1>
+<p class="sub">Same rule as the references: the UI stays black, white and grey. Colour lives in one hero visual plus a small badge.</p>
+
+<!-- A: React Bits -->
+<div class="opt" style="--bg:#0b0b0c;--surface:#151517;--surface2:#101012;--border:rgba(255,255,255,.12);--text:#fafafa;--muted:#a4a4ab;--cta:#fafafa;--ctaText:#0b0b0c;--badge:#fafafa;--badgeText:#0b0b0c;--okc:#b19eef;--r:10px;--hl:linear-gradient(90deg,#fafafa,#b19eef);background:#0b0b0c">
+  <div>
+    <div class="src"><b>A · React Bits</b>ink black · white buttons · violet dot-wave</div>
+    <div class="row"><span class="pill"><i>Open</i>open to new roles →</span><span class="loc">⌖ Gurgaon, India</span></div>
+    <div class="name">Raj Kumar Singh</div>
+    <p class="lead">DevOps engineer building <b>keyless, automated cloud platforms</b> on AWS with Terraform.</p>
+    <div class="row"><span class="btn">View projects →</span><span class="btn2">Download resume</span></div>
+    <div class="stats"><div class="stat"><div class="n">~70%</div><div class="l">dev compute cost cut</div></div><div class="stat"><div class="n">100</div><div class="l">users load-tested</div></div><div class="stat"><div class="n">0</div><div class="l">static cloud keys</div></div></div>
+    <div class="sw"><span style="--c:#0b0b0c">#0b0b0c</span><span style="--c:#151517">#151517</span><span style="--c:#fafafa">#fafafa</span><span style="--c:#a4a4ab">#a4a4ab</span><span style="--c:#5227ff">#5227ff</span><span style="--c:#b19eef">#b19eef</span></div>
+  </div>
+  <div class="visual" style="background:radial-gradient(ellipse 70% 60% at 60% 85%,#5227ff 0%,rgba(82,39,255,.35) 40%,transparent 70%),radial-gradient(rgba(177,158,239,.5) 1px,transparent 1.4px) 0 0/9px 9px,#0b0b0c">
+    <div class="dots"><span></span><span></span><span></span></div>
+    <div class="win"><span class="h">$ terraform plan</span><br><span class="ok">✓</span> init · lockfile readonly<br><span class="ok">✓</span> 3 to add, 1 to change, 0 to destroy<br><span class="ok">✓</span> waiting for approval…<br><span class="h">$ ./audit-keys.sh</span><br><span class="ok">✓</span> 0 static cloud keys</div>
+  </div>
+</div>
+
+<!-- B: Motionsites -->
+<div class="opt" style="--bg:#0a0a0a;--surface:#161616;--surface2:#111;--border:rgba(255,255,255,.1);--text:#f5f5f5;--muted:#ababab;--cta:linear-gradient(to top,#cfdef6 20%,#fafafa 80%);--ctaText:#0a0a0a;--badge:#9f7aea;--badgeText:#fff;--okc:#ffeed8;--r:999px;--hl:radial-gradient(80% 110% at 48% 38%,#d0b2ff 0%,#ffeed8 43%,#e8400d 88%);background:#0a0a0a">
+  <div>
+    <div class="src"><b>B · Motionsites</b>pure black · pill buttons · sunset gradient word</div>
+    <div class="row"><span class="pill"><i>Open</i>open to new roles →</span><span class="loc">⌖ Gurgaon, India</span></div>
+    <div class="name">Raj Kumar <span class="hl">Singh</span></div>
+    <p class="lead">DevOps engineer building <b>keyless, automated cloud platforms</b> on AWS with Terraform.</p>
+    <div class="row"><span class="btn">View projects →</span><span class="btn2">Download resume</span></div>
+    <div class="stats"><div class="stat"><div class="n">~70%</div><div class="l">dev compute cost cut</div></div><div class="stat"><div class="n">100</div><div class="l">users load-tested</div></div><div class="stat"><div class="n">0</div><div class="l">static cloud keys</div></div></div>
+    <div class="sw"><span style="--c:#0a0a0a">#0a0a0a</span><span style="--c:#262626">#262626</span><span style="--c:#f5f5f5">#f5f5f5</span><span style="--c:#9f7aea">#9f7aea</span><span style="--c:#d0b2ff">#d0b2ff</span><span style="--c:#ffeed8">#ffeed8</span><span style="--c:#e8400d">#e8400d</span></div>
+  </div>
+  <div class="visual" style="background:radial-gradient(80% 110% at 70% 110%,#e8400d 0%,rgba(255,238,216,.55) 35%,rgba(208,178,255,.35) 60%,transparent 80%),#0a0a0a">
+    <div class="dots"><span></span><span></span><span></span></div>
+    <div class="win"><span class="h">$ terraform plan</span><br><span class="ok">✓</span> init · lockfile readonly<br><span class="ok">✓</span> 3 to add, 1 to change, 0 to destroy<br><span class="ok">✓</span> waiting for approval…<br><span class="h">$ ./audit-keys.sh</span><br><span class="ok">✓</span> 0 static cloud keys</div>
+  </div>
+</div>
+
+<!-- C: Unsloth -->
+<div class="opt" style="--bg:#1f1f1f;--surface:#2a2a2a;--surface2:#fbfffe;--border:rgba(255,255,255,.1);--text:#f5f5f5;--muted:#b4b4b4;--cta:#14b789;--ctaText:#fff;--badge:#14b789;--badgeText:#fff;--okc:#14b789;--r:999px;--hl:none;background:#1f1f1f">
+  <div>
+    <div class="src"><b>C · Unsloth</b>charcoal · emerald pill button · mint frame</div>
+    <div class="row"><span class="pill"><i>Open</i>open to new roles →</span><span class="loc">⌖ Gurgaon, India</span></div>
+    <div class="name">Raj Kumar Singh</div>
+    <p class="lead">DevOps engineer building <b>keyless, automated cloud platforms</b> on AWS with Terraform.</p>
+    <div class="row"><span class="btn">View projects →</span><span class="btn2">Download resume</span></div>
+    <div class="stats"><div class="stat"><div class="n">~70%</div><div class="l">dev compute cost cut</div></div><div class="stat"><div class="n">100</div><div class="l">users load-tested</div></div><div class="stat"><div class="n">0</div><div class="l">static cloud keys</div></div></div>
+    <div class="sw"><span style="--c:#1f1f1f">#1f1f1f</span><span style="--c:#383838">#383838</span><span style="--c:#f5f5f5">#f5f5f5</span><span style="--c:#14b789">#14b789</span><span style="--c:#6ce0b8">#6ce0b8</span><span style="--c:#fbfffe">#fbfffe</span></div>
+  </div>
+  <div class="visual" style="background:linear-gradient(160deg,#6ce0b8 0%,#a8efd4 45%,#e9fbf3 100%);border:none">
+    <div class="dots"><span style="background:#ff5f57"></span><span style="background:#febc2e"></span><span style="background:#28c840"></span></div>
+    <div class="win" style="color:#3a4741"><span class="h" style="color:#1d1d1d">$ terraform plan</span><br><span class="ok">✓</span> init · lockfile readonly<br><span class="ok">✓</span> 3 to add, 1 to change, 0 to destroy<br><span class="ok">✓</span> waiting for approval…<br><span class="h" style="color:#1d1d1d">$ ./audit-keys.sh</span><br><span class="ok">✓</span> 0 static cloud keys</div>
+  </div>
+</div>
+</body></html>

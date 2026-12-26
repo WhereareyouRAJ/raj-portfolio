@@ -1,0 +1,311 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raj Kumar Singh, DevOps Engineer (hero prototype)</title>
+<style>
+  @font-face{font-family:"Geist";src:url("../node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2") format("woff2");font-weight:100 900}
+  @font-face{font-family:"Geist Mono";src:url("../node_modules/@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2") format("woff2");font-weight:100 900}
+
+  :root{
+    --base:#15110f;      /* warm graphite */
+    --panel:#1d1816;     /* cards */
+    --panel-2:#241e1b;   /* raised */
+    --rule:#352c28;      /* lines and borders */
+    --text:#f3ece6;      /* warm off-white */
+    --muted:#a2958c;
+    --signal:#e8400d;    /* live traffic */
+    --cream:#ffeed8;     /* healthy, deployed */
+    --steel:#8fb3d9;     /* metrics and logs */
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--base);color:var(--text);font-family:"Geist",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+
+  nav{max-width:1360px;margin:0 auto;padding:22px 40px;display:flex;justify-content:space-between;align-items:center;font-size:15px}
+  nav .who{font-weight:600;letter-spacing:-.01em}
+  nav ul{display:flex;gap:30px;list-style:none;margin:0;padding:0;color:var(--muted)}
+  nav ul a{text-decoration:none} nav ul a:hover{color:var(--text)}
+
+  .hero{max-width:1360px;margin:0 auto;padding:10px 40px 60px}
+  .intro{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end;margin-bottom:34px}
+  .intro .cta{margin:0}
+  .stage-body{display:grid;grid-template-columns:360px 1fr}
+  .stage-body .term{border:none;border-right:1px solid var(--rule);border-radius:0;background:rgba(16,13,12,.85)}
+  .stage-body .log{height:100%;min-height:440px}
+
+  .status{display:flex;align-items:center;gap:14px;font-size:15.5px;color:var(--muted);margin:18px 0 22px}
+  .open{display:inline-flex;align-items:center;gap:9px;padding:7px 14px;border-radius:999px;background:rgba(232,64,13,.1);border:1px solid rgba(232,64,13,.35);color:var(--cream);font-size:15px}
+  .open i{width:8px;height:8px;border-radius:50%;background:var(--signal);position:relative}
+  .open i::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1.5px solid var(--signal);animation:ping 2s ease-out infinite}
+  @keyframes ping{0%{transform:scale(.5);opacity:1}100%{transform:scale(1.6);opacity:0}}
+
+  h1{font-size:clamp(48px,6.2vw,96px);line-height:.95;letter-spacing:-.045em;font-weight:650;margin:0 0 20px}
+  .lead{font-size:19px;line-height:1.55;color:var(--muted);max-width:36em;margin:0}
+  .lead strong{color:var(--text);font-weight:550}
+  .cta{display:flex;gap:12px;margin-bottom:34px}
+  .btn{display:inline-flex;align-items:center;padding:13px 22px;border-radius:10px;font-size:16px;font-weight:550;text-decoration:none;transition:transform .15s,background .15s}
+  .btn.primary{background:var(--cream);color:#1a1310}
+  .btn.primary:hover{transform:translateY(-1px)}
+  .btn.ghost{border:1px solid var(--rule);color:var(--text)}
+  .btn.ghost:hover{background:var(--panel)}
+
+  /* terminal */
+  .term{background:#100d0c;border:1px solid var(--rule);border-radius:12px;overflow:hidden;font-family:"Geist Mono",monospace;font-size:13.5px;line-height:1.75}
+  .term header{display:flex;align-items:center;gap:7px;padding:10px 14px;border-bottom:1px solid var(--rule);color:var(--muted);font-family:"Geist",sans-serif;font-size:13px}
+  .term header b{width:10px;height:10px;border-radius:50%;background:var(--rule)}
+  .term header span{margin-left:8px}
+  .log{padding:12px 16px;height:212px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+  .log div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#cbbfb6}
+  .log .cmd{color:var(--text)} .log .cmd::before{content:"$ ";color:var(--signal)}
+  .log .ok{color:var(--cream)} .log .dim{color:#7d716a} .log .info{color:var(--steel)}
+  .caret{display:inline-block;width:8px;height:15px;background:var(--text);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+
+  /* canvas */
+  .stage{position:relative;border:1px solid var(--rule);border-radius:16px;background:
+      radial-gradient(circle at 1px 1px,rgba(255,236,224,.07) 1px,transparent 1.5px) 0 0/22px 22px,
+      linear-gradient(180deg,#191412,#15110f);overflow:hidden}
+  .stage-head{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid var(--rule);font-size:14px;color:var(--muted)}
+  .stage-head b{color:var(--text);font-weight:550}
+  .legend{display:flex;gap:18px}
+  .legend span{display:inline-flex;align-items:center;gap:7px}
+  .legend i{width:14px;height:2px;border-radius:2px}
+  svg{display:block;width:100%;height:auto}
+
+  .region{fill:none;stroke:var(--rule);stroke-dasharray:4 5}
+  .region-label{fill:var(--muted);font-size:12.5px}
+  .edge{fill:none;stroke:#4a3e38;stroke-width:1.4;transition:stroke .25s,opacity .25s}
+  .edge.hot{stroke:var(--signal);opacity:1}
+  .edge-label{fill:#8a7d75;font-size:11.5px}
+  .node{opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s cubic-bezier(.2,.8,.2,1);cursor:default}
+  .node.on{opacity:1;transform:none}
+  .node rect.card{fill:var(--panel);stroke:var(--rule);transition:stroke .25s,fill .25s}
+  .node:hover rect.card,.node.focus rect.card{stroke:#6b5a51;fill:var(--panel-2)}
+  .node.building rect.card{stroke:var(--signal);stroke-dasharray:5 4;animation:march .6s linear infinite}
+  @keyframes march{to{stroke-dashoffset:-9}}
+  .node .title{fill:var(--text);font-size:14.5px;font-weight:600}
+  .node .sub{fill:var(--muted);font-size:12px}
+  .node .dot{fill:#5c4f48;transition:fill .3s}
+  .node.on .dot{fill:var(--cream)}
+  .node.external rect.card{stroke-dasharray:4 4}
+  .task{fill:var(--cream);transition:fill .3s,opacity .3s}
+  .task.old{fill:#6b5d55}
+  .task.new{fill:var(--signal)}
+  .dimmed .node:not(.focus){opacity:.35}
+  .dimmed .edge:not(.hot){opacity:.25}
+
+  .tip{position:absolute;pointer-events:none;max-width:250px;background:#100d0c;border:1px solid var(--rule);border-radius:10px;padding:10px 12px;font-size:13.5px;line-height:1.45;color:#d9cdc4;opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s}
+  .tip.show{opacity:1;transform:none}
+  .tip b{display:block;color:var(--text);margin-bottom:2px}
+
+  .note{padding:12px 20px;border-top:1px solid var(--rule);font-size:13px;color:#8a7d75}
+
+  .node .title{font-size:16px} .node .sub{font-size:13px}
+  .edge-label{font-size:12.5px}
+  @media (max-width:700px){nav ul{display:none}.stage-body>div:last-child{overflow-x:auto}#svg{min-width:720px}.btn{white-space:nowrap}}
+  @media (max-width:1000px){.intro{grid-template-columns:1fr}.stage-body{grid-template-columns:1fr}.stage-body .term{border-right:none;border-bottom:1px solid var(--rule)}.stage-body .log{min-height:0;height:190px}.legend{display:none}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav>
+  <span class="who">Raj Kumar Singh</span>
+  <ul><li><a href="#">Work</a></li><li><a href="#">Case studies</a></li><li><a href="#">Experience</a></li><li><a href="#">Contact</a></li></ul>
+</nav>
+
+<main class="hero">
+  <section class="intro">
+    <div>
+      <div class="status"><span class="open"><i></i>open to new roles</span><span>Gurgaon, India</span></div>
+      <h1>Raj Kumar Singh</h1>
+      <p class="lead">DevOps engineer. I build cloud platforms on <strong>AWS with Terraform</strong>, ship them through <strong>CI/CD with no stored keys</strong>, and keep them observable after launch.</p>
+    </div>
+    <div class="cta"><a class="btn primary" href="#">See my work</a><a class="btn ghost" href="#">Download resume</a></div>
+  </section>
+
+  <section class="stage" id="stage">
+    <div class="stage-head">
+      <span><b>Production platform</b>, built live</span>
+      <span class="legend">
+        <span><i style="background:var(--signal)"></i>traffic</span>
+        <span><i style="background:var(--cream)"></i>deploys</span>
+        <span><i style="background:var(--steel)"></i>metrics</span>
+      </span>
+    </div>
+    <div class="stage-body">
+    <div class="term">
+      <header><b></b><b></b><b></b><span>platform / prod</span></header>
+      <div class="log" id="log"></div>
+    </div>
+    <div style="position:relative;padding:18px 16px 10px">
+    <svg id="svg" viewBox="0 0 1000 540" role="img" aria-label="Architecture: users reach a WAF and load balancer in front of an API service on ECS, which uses a cache and a job queue processed by workers. GitHub Actions deploys through an OIDC role; logs and metrics flow to CloudWatch and Grafana.">
+      <rect class="region" id="region" x="205" y="100" width="785" height="335" rx="14"/>
+      <text class="region-label" x="225" y="126" id="regionLabel" opacity="0">AWS region, VPC across 3 availability zones</text>
+      <g id="edges"></g>
+      <g id="packets"></g>
+      <g id="nodes"></g>
+    </svg>
+    </div>
+    </div>
+    <div class="tip" id="tip"></div>
+    <div class="note">Simplified and generic. Hover a component to see what it does.</div>
+  </section>
+</main>
+
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const NS='http://www.w3.org/2000/svg';
+const W=160,H=60;
+const N={
+  users:  {x:10, y:240,t:'Users',sub:'Browser and mobile',tf:null,ext:true,tip:'Requests from the web app and API clients.'},
+  waf:    {x:228,y:240,t:'WAF',sub:'Rate limits, rule sets',tf:'aws_wafv2_web_acl.edge',tip:'Blocks abusive traffic before it reaches the app.'},
+  alb:    {x:420,y:240,t:'Load balancer',sub:'Multi-AZ, TLS',tf:'aws_lb.public',tip:'Spreads requests across healthy tasks in 3 zones.'},
+  api:    {x:612,y:240,t:'API service',sub:'ECS on Fargate',tf:'aws_ecs_service.api',tasks:3,tip:'Stateless API. Rolling deploys replace tasks one at a time.'},
+  cache:  {x:812,y:145,t:'Cache',sub:'ElastiCache Valkey',tf:'aws_elasticache_cluster.cache',tip:'Sessions and hot data, multi-AZ with failover.'},
+  queue:  {x:812,y:285,t:'Job queue',sub:'SQS',tf:'aws_sqs_queue.jobs',tip:'Buffers long-running work so the API stays fast.'},
+  worker: {x:612,y:355,t:'Workers',sub:'ECS on EC2',tf:'aws_ecs_service.worker',tasks:2,tip:'Scale on queue depth, down to zero overnight in dev.'},
+  gha:    {x:380,y:12,t:'GitHub Actions',sub:'Build and deploy',tf:null,ext:true,tip:'Builds multi-arch images and deploys on merge.'},
+  oidc:   {x:612,y:12,t:'OIDC role',sub:'Short-lived credentials',tf:'aws_iam_role.deploy',tip:'CI assumes a per-environment role. No access keys stored anywhere.'},
+  cw:     {x:612,y:470,t:'CloudWatch',sub:'Logs and alarms',tf:'aws_cloudwatch_alarm.api',tip:'Collects logs and fires alarms on errors and saturation.'},
+  graf:   {x:812,y:470,t:'Grafana',sub:'Dashboards',tf:null,ext:true,spark:true,tip:'One dashboard per service: latency, errors, saturation.'},
+};
+const E=[
+  ['users','waf','r','l'],['waf','alb','r','l'],['alb','api','r','l'],
+  ['api','cache','r','l'],['api','queue','r','l'],['queue','worker','b','r'],
+  ['gha','oidc','r','l','assume role'],['oidc','api','b','t','deploy'],
+  ['worker','cw','b','t','logs and metrics'],['cw','graf','r','l'],
+];
+const anchor=(n,s)=>({l:[n.x,n.y+H/2],r:[n.x+W,n.y+H/2],t:[n.x+W/2,n.y],b:[n.x+W/2,n.y+H]})[s];
+const svg=document.getElementById('svg'), gE=document.getElementById('edges'), gN=document.getElementById('nodes'), gP=document.getElementById('packets');
+const el=(tag,attrs,parent)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent&&parent.appendChild(e);return e};
+
+// edges
+const edges={};
+for(const [a,b,sa,sb,label] of E){
+  const [x1,y1]=anchor(N[a],sa),[x2,y2]=anchor(N[b],sb);
+  let d;
+  if(sa==='r'&&sb==='l'){const m=(x1+x2)/2;d=`M${x1},${y1} C${m},${y1} ${m},${y2} ${x2},${y2}`}
+  else if(sa==='b'&&sb==='t'){const m=(y1+y2)/2;d=`M${x1},${y1} C${x1},${m} ${x2},${m} ${x2},${y2}`}
+  else {d=`M${x1},${y1} C${x1},${y2} ${x1+10},${y2} ${x2},${y2}`}
+  const p=el('path',{d,class:'edge'},gE);
+  const len=p.getTotalLength();
+  p.style.strokeDasharray=len;p.style.strokeDashoffset=len;
+  p.style.transition='stroke-dashoffset .7s ease, stroke .25s, opacity .25s';
+  let t=null;
+  if(label){const mid=p.getPointAtLength(len/2);const hz=sa==='r';
+    t=el('text',{x:hz?mid.x:mid.x+10,y:hz?mid.y-9:mid.y+4,'text-anchor':hz?'middle':'start',class:'edge-label',opacity:0},gE);t.textContent=label}
+  edges[a+'>'+b]={p,len,a,b,t};
+}
+// nodes
+for(const [k,n] of Object.entries(N)){
+  const outer=el('g',{transform:`translate(${n.x},${n.y})`},gN);
+  const g=el('g',{class:'node'+(n.ext?' external':''),tabindex:0},outer);
+  el('rect',{class:'card',width:W,height:H,rx:10},g);
+  el('circle',{class:'dot',cx:16,cy:20,r:3.5},g);
+  const t=el('text',{class:'title',x:27,y:25},g);t.textContent=n.t;
+  const s=el('text',{class:'sub',x:16,y:43},g);s.textContent=n.sub;
+  if(n.tasks){n.taskEls=[];for(let i=0;i<n.tasks;i++)n.taskEls.push(el('rect',{class:'task',x:W-16-(n.tasks-1-i)*9,y:34,width:5,height:13,rx:1.5},g))}
+  if(n.spark){n.sparkEl=el('polyline',{points:'',fill:'none',stroke:'var(--steel)','stroke-width':1.4},g)}
+  n.g=g;
+  g.addEventListener('mouseenter',()=>focusNode(k,true));g.addEventListener('mouseleave',()=>focusNode(k,false));
+  g.addEventListener('focus',()=>focusNode(k,true));g.addEventListener('blur',()=>focusNode(k,false));
+}
+// hover
+const tip=document.getElementById('tip'),stage=document.getElementById('stage');
+function focusNode(k,on){
+  svg.classList.toggle('dimmed',on);
+  N[k].g.classList.toggle('focus',on);
+  for(const e of Object.values(edges)){if(e.a===k||e.b===k){e.p.classList.toggle('hot',on);N[e.a===k?e.b:e.a].g.classList.toggle('focus',on)}}
+  if(on){const r=N[k].g.getBoundingClientRect(),s=stage.getBoundingClientRect();
+    tip.innerHTML='';const b=document.createElement('b');b.textContent=N[k].t;tip.append(b,document.createTextNode(N[k].tip));
+    let left=r.left-s.left,top=r.bottom-s.top+8;if(left+250>s.width)left=s.width-262;if(top+80>s.height)top=r.top-s.top-80;
+    tip.style.left=left+'px';tip.style.top=top+'px';tip.classList.add('show')}
+  else tip.classList.remove('show');
+}
+
+// terminal
+const log=document.getElementById('log');
+const sleep=ms=>new Promise(r=>setTimeout(r,reduce?0:ms));
+function line(text,cls=''){const d=document.createElement('div');d.className=cls;d.textContent=text;log.appendChild(d);while(log.children.length>16)log.firstChild.remove();return d}
+async function type(text){const d=line('', 'cmd');if(reduce){d.textContent=text;return}
+  const c=document.createElement('span');c.className='caret';
+  for(let i=1;i<=text.length;i++){d.textContent=text.slice(0,i);d.appendChild(c);await sleep(28+Math.random()*30)}c.remove()}
+
+function show(k){N[k].g.classList.add('on');
+  for(const e of Object.values(edges)){if(N[e.a].g.classList.contains('on')&&N[e.b].g.classList.contains('on')&&!e.drawn){e.drawn=true;e.p.style.strokeDashoffset=0;
+    setTimeout(()=>{e.p.style.strokeDasharray='none';if(e.t)e.t.setAttribute('opacity',1)},reduce?0:720)}}}
+
+// packets
+const packets=[];
+function send(path,color,speed=0.22,r=4){
+  if(reduce)return;
+  const c=el('circle',{r,fill:color},gP);
+  c.style.filter=`drop-shadow(0 0 4px ${color})`;
+  packets.push({path,i:0,t:0,c,speed});
+}
+let last=performance.now();
+function tick(now){const dt=Math.min(50,now-last);last=now;
+  for(let k=packets.length-1;k>=0;k--){const p=packets[k];const e=edges[p.path[p.i]];
+    p.t+=p.speed*dt/e.len*3.2;
+    if(p.t>=1){p.i++;p.t=0;if(p.i>=p.path.length){p.c.remove();packets.splice(k,1);continue}}
+    const e2=edges[p.path[p.i]];const pt=e2.p.getPointAtLength(p.t*e2.len);p.c.setAttribute('cx',pt.x);p.c.setAttribute('cy',pt.y)}
+  requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+
+// grafana sparkline
+const spark=[];function sparkTick(){spark.push(18+Math.sin(Date.now()/900)*5+Math.random()*7);if(spark.length>18)spark.shift();
+  N.graf.sparkEl.setAttribute('points',spark.map((v,i)=>`${W-70+i*3.2},${52-v*0.55}`).join(' '))}
+
+async function build(){
+  await sleep(500);
+  await type('terraform apply tfplan');
+  line('Plan: 9 to add, 0 to change.','dim');
+  document.getElementById('regionLabel').setAttribute('opacity',1);
+  const order=['waf','alb','api','cache','queue','worker','oidc','cw'];
+  show('users');show('gha');show('graf');
+  for(const k of order){
+    N[k].g.classList.add('on','building');
+    const l=line('+ '+N[k].tf+'  creating','dim');
+    await sleep(420);
+    N[k].g.classList.remove('building');show(k);
+    l.textContent='+ '+N[k].tf+'  created';l.className='';
+    await sleep(160);
+  }
+  line('Apply complete! 9 added.','ok');
+  await sleep(500);
+  traffic();
+  setInterval(sparkTick,500);
+  await sleep(2600);
+  deployLoop();
+}
+function traffic(){
+  if(reduce)return;
+  const routes=[['users>waf','waf>alb','alb>api','api>cache'],['users>waf','waf>alb','alb>api','api>queue','queue>worker'],['users>waf','waf>alb','alb>api']];
+  setInterval(()=>{const r=routes[Math.random()<.5?0:Math.random()<.6?2:1];send(r,'#e8400d')},420);
+  setInterval(()=>send(['worker>cw','cw>graf'],'#8fb3d9',0.18,2.6),900);
+}
+let version=41;
+async function deployLoop(){
+  for(;;){
+    version++;
+    await type(`gh workflow run deploy --ref v${version}`);
+    send(['gha>oidc','oidc>api'],'#ffeed8',0.16,4);
+    await sleep(2300);
+    line(`assumed role deploy-prod (expires in 1h)`,'info');
+    const tasks=N.api.taskEls;
+    for(let i=0;i<tasks.length;i++){
+      tasks[i].classList.add('new');await sleep(700);
+      tasks[i].classList.remove('new');
+      line(`api: task ${i+1}/${tasks.length} running v${version}, health check passed`);
+      await sleep(500);
+    }
+    line(`deploy v${version} complete, 0 errors, p95 212 ms`,'ok');
+    await sleep(reduce?1e9:7000);
+  }
+}
+build();
+</script>
+</body>
+</html>

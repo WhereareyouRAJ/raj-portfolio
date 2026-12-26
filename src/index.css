@@ -1,0 +1,291 @@
+@import 'tailwindcss';
+@import 'lenis/dist/lenis.css';
+
+/*
+ * Design tokens. Palette taken from Raj's Linear screenshot:
+ * near-black #08090A, off-white #F7F8F8, one lime accent #EBF923, grey #858586.
+ * Lime is the only colour: buttons, live dots, traffic, the lime card. Never lime text on light cards.
+ */
+@theme {
+  --color-ink: #08090a;                            /* page background */
+  --color-ink-2: #0f1012;                          /* alternate scene background */
+  --color-surface: #111215;                        /* panels, cards on dark */
+  --color-raised: #17181c;                         /* chips, inner surfaces */
+  --color-line: rgba(247, 248, 248, 0.08);         /* hairlines */
+  --color-line-strong: rgba(247, 248, 248, 0.16);  /* hover borders, diagram strokes */
+  --color-snow: #f7f8f8;                           /* primary text, light cards */
+  --color-fog: #a1a1a6;                            /* secondary text on dark */
+  --color-mute: #858586;                           /* tertiary text, labels */
+  --color-accent: #ebf923;                         /* lime: primary actions, live, traffic */
+  --color-olive: #6f7615;                          /* secondary text on the lime card */
+
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.45;
+  --font-sans: 'Mona Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    background: var(--color-ink);
+    color: var(--color-snow);
+    scroll-padding-top: 4.5rem;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    background: var(--scene, var(--color-ink));
+    transition: background-color 0.9s ease;
+  }
+  @media (min-width: 768px) {
+    body {
+      font-size: 1.0625rem;
+    }
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}
+
+/* Lando-style display type: wide, heavy, uppercase, tight. */
+.display {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-stretch: 120%;
+  text-transform: uppercase;
+  line-height: 0.9;
+  letter-spacing: -0.01em;
+}
+.serif-accent {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-stretch: normal;
+  color: var(--color-accent);
+  letter-spacing: -0.01em;
+}
+
+/* Topographic contour lines (components/Contours.tsx). */
+@keyframes contour-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.contour-group {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: contour-spin var(--dur, 180s) linear infinite;
+  animation-direction: var(--dir, normal);
+}
+@keyframes route-run {
+  to {
+    stroke-dashoffset: -1000;
+  }
+}
+.contour-route {
+  stroke-dasharray: 26 974;
+  animation: route-run var(--dur, 9s) linear infinite;
+}
+
+/* Keycap chip for tools and checks. */
+.keycap {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--color-line);
+  background: var(--color-raised);
+  border-radius: 6px;
+  padding: 0.25rem 0.6rem 0.3rem;
+  font-size: 0.875rem;
+  line-height: 1.35;
+  color: color-mix(in oklab, var(--color-snow) 88%, transparent);
+  white-space: nowrap;
+}
+
+/* Inline emphasis inside paragraphs (components/RichText.tsx). Colours follow the parent card. */
+.rt-strong {
+  color: var(--rt-strong, var(--color-snow));
+  font-weight: 600;
+}
+.rt-metric {
+  color: var(--rt-metric, var(--color-accent));
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.rt-chip {
+  font-family: var(--font-mono);
+  font-size: 0.84375rem;
+  color: var(--rt-chip, color-mix(in oklab, var(--color-snow) 90%, transparent));
+  background: var(--rt-chip-bg, rgba(247, 248, 248, 0.06));
+  border: 1px solid var(--rt-chip-line, rgba(247, 248, 248, 0.12));
+  border-radius: 6px;
+  padding: 1px 6px;
+  white-space: nowrap;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.on-paper {
+  --rt-strong: #08090a;
+  --rt-metric: #08090a;
+  --rt-chip: #08090a;
+  --rt-chip-bg: rgba(8, 9, 10, 0.05);
+  --rt-chip-line: rgba(8, 9, 10, 0.12);
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  animation: marquee 55s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+.caret {
+  animation: caret 1s step-end infinite;
+}
+
+@keyframes live-ring {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--color-accent) 60%, transparent);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 6px color-mix(in oklab, var(--color-accent) 0%, transparent);
+  }
+}
+.live-dot {
+  animation: live-ring 2.4s ease-out infinite;
+}
+
+@keyframes packet-x {
+  from { left: 0; }
+  to { left: calc(100% - 6px); }
+}
+@keyframes packet-y {
+  from { top: 0; }
+  to { top: calc(100% - 6px); }
+}
+
+/* Live platform diagram (components/LivePlatform.tsx). */
+.lp-edge {
+  fill: none;
+  stroke: rgba(247, 248, 248, 0.2);
+  stroke-width: 1.4;
+  transition: stroke 0.25s, opacity 0.25s;
+}
+.lp-edge.hot {
+  stroke: var(--color-accent);
+}
+.lp-edge-label {
+  fill: var(--color-mute);
+  font-size: 12.5px;
+}
+.lp-node {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.5s, transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  outline: none;
+}
+.lp-node.on {
+  opacity: 1;
+  transform: none;
+}
+.lp-card {
+  fill: var(--color-surface);
+  stroke: rgba(247, 248, 248, 0.12);
+  transition: stroke 0.25s, fill 0.25s;
+}
+.lp-node:hover .lp-card,
+.lp-node.focus .lp-card,
+.lp-node:focus-visible .lp-card {
+  stroke: rgba(247, 248, 248, 0.4);
+  fill: var(--color-raised);
+}
+.lp-node.building .lp-card {
+  stroke: var(--color-accent);
+  stroke-dasharray: 5 4;
+  animation: lp-march 0.6s linear infinite;
+}
+@keyframes lp-march {
+  to {
+    stroke-dashoffset: -9;
+  }
+}
+.lp-node.ext .lp-card {
+  stroke-dasharray: 4 4;
+}
+.lp-title {
+  fill: var(--color-snow);
+  font-size: 16px;
+  font-weight: 600;
+}
+.lp-sub {
+  fill: var(--color-fog);
+  font-size: 13px;
+}
+.lp-dot {
+  fill: #4a4b50;
+  transition: fill 0.3s;
+}
+.lp-node.on .lp-dot {
+  fill: var(--color-accent);
+}
+.lp-task {
+  fill: var(--color-snow);
+  transition: fill 0.3s;
+}
+.lp-task.new {
+  fill: var(--color-accent);
+}
+.lp-svg.dimmed .lp-node:not(.focus) {
+  opacity: 0.3;
+}
+.lp-svg.dimmed .lp-edge:not(.hot) {
+  opacity: 0.2;
+}
+.lp-region {
+  fill: none;
+  stroke: rgba(247, 248, 248, 0.14);
+  stroke-dasharray: 4 5;
+}
+.lp-region-label {
+  fill: var(--color-fog);
+  font-size: 13px;
+}
